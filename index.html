@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Tracker</title>
+    <style>
+        body { text-align: center; font-family: Arial; }
+        button { padding: 8px; background: blue; color: white; border: none; }
+    </style>
+</head>
+<body>
+
+    <h1>Study Tracker</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let task = input.value;
+
+            if (task === "") return;
+
+            let li = document.createElement("li");
+            li.textContent = task;
+
+            li.onclick = function () {
+                li.style.textDecoration = "line-through";
+            };
+
+            document.getElementById("taskList").appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
